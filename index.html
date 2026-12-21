@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="Daftar tugas sederhana dan timer fokus Pomodoro yang tetap tersimpan di perangkatmu.">
+  <title>FokusKecil — pelan tapi jalan</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root{color-scheme:light;--bg:#f7f7f2;--paper:#fff;--ink:#20271f;--muted:#788078;--line:#e4e8df;--green:#2c684b;--mint:#e8f4ea;--yellow:#f1d989;--red:#b94d48;--shadow:0 18px 45px #293b2a12}
+    [data-theme="dark"]{color-scheme:dark;--bg:#151b17;--paper:#1e2821;--ink:#edf4ed;--muted:#a1afa3;--line:#344239;--green:#a6d5b3;--mint:#263c2d;--yellow:#e7cc78;--red:#ff8f88;--shadow:0 18px 45px #0005}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .2s,color .2s}
+    button,input{font:inherit}button{cursor:pointer;color:inherit}.wrap{max-width:1050px;margin:auto;padding:28px 22px 50px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:var(--green);color:var(--paper);display:grid;place-items:center;font-size:23px}.brand h1{font-size:19px;line-height:1.2;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:13px}.icon-btn,.ghost,.filter,.small-btn{border:1px solid var(--line);background:var(--paper);border-radius:12px}.icon-btn{width:42px;height:42px;font-size:18px}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:25px}.eyebrow{color:var(--green);font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;margin:0 0 7px}.hero h2{font-size:clamp(27px,5vw,40px);line-height:1.12;letter-spacing:-.04em;margin:0}.hero .sub{color:var(--muted);margin:10px 0 0}.count-badge{white-space:nowrap;background:var(--mint);color:var(--green);font-weight:700;padding:10px 14px;border-radius:99px;font-size:13px}
+    .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:19px;align-items:start}.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.tasks{padding:22px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.section-head h3{margin:0;font-size:17px}.filters{display:flex;gap:7px}.filter{padding:7px 10px;font-size:12px;color:var(--muted)}.filter[aria-pressed="true"]{background:var(--mint);color:var(--green);border-color:transparent;font-weight:700}.add-form{display:flex;gap:9px;margin:0 0 17px}.add-form input{min-width:0;flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 13px;color:var(--ink);outline:none}.add-form input:focus{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 18%,transparent)}.primary{border:0;background:var(--green);color:#fff;padding:0 16px;border-radius:12px;font-weight:700}.task-list{display:grid;gap:9px}.task{display:flex;align-items:center;gap:11px;padding:12px 13px;border:1px solid var(--line);border-radius:14px;min-height:52px}.task input{accent-color:var(--green);width:18px;height:18px;margin:0;flex:none}.task-title{flex:1;overflow-wrap:anywhere}.task.done .task-title{text-decoration:line-through;color:var(--muted)}.delete{border:0;background:transparent;color:var(--muted);font-size:19px;padding:2px 4px}.delete:hover{color:var(--red)}.empty{color:var(--muted);text-align:center;padding:26px 8px;border:1px dashed var(--line);border-radius:14px}.hidden{display:none!important}
+    .side{display:grid;gap:18px}.timer{padding:22px;text-align:center;overflow:hidden;position:relative}.timer:before{content:"";position:absolute;inset:-95px auto auto 50%;width:260px;height:260px;transform:translateX(-50%);border-radius:50%;background:var(--mint);z-index:0}.timer>*{position:relative}.timer h3{margin:0;font-size:17px}.timer p{color:var(--muted);font-size:13px;margin:4px 0 11px}.clock{font-variant-numeric:tabular-nums;font-size:clamp(48px,9vw,66px);letter-spacing:-.05em;font-weight:750;line-height:1.25;margin:3px 0 10px}.timer-state{font-size:12px;color:var(--green);font-weight:700;margin:0 0 13px}.timer-actions{display:flex;justify-content:center;gap:8px}.timer-actions button{min-width:99px;padding:10px 14px}.ghost{padding:9px 14px;color:var(--ink)}.sessions{border-top:1px solid var(--line);margin-top:19px;padding-top:14px;display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.sessions strong{color:var(--ink)}.tools{padding:18px 20px}.tools h3{margin:0 0 4px;font-size:16px}.tools p{margin:0 0 13px;color:var(--muted);font-size:13px}.tool-row{display:flex;gap:8px}.small-btn{padding:9px 11px;font-size:13px}.small-btn:hover,.icon-btn:hover,.ghost:hover{border-color:var(--green)}.privacy{padding:15px 17px;color:var(--muted);font-size:12px;display:flex;gap:9px;align-items:flex-start}.privacy b{color:var(--green)}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;box-shadow:var(--shadow);font-size:14px;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}footer{margin-top:26px;text-align:center;color:var(--muted);font-size:12px}
+    @media(max-width:760px){.wrap{padding:20px 15px 40px}.grid{grid-template-columns:1fr}.hero{align-items:flex-start}.count-badge{margin-top:2px}.side{grid-template-columns:1fr}.top{margin-bottom:28px}.tasks{padding:17px}.section-head{align-items:flex-start;gap:10px;flex-direction:column}.filters{width:100%}.filter{flex:1}.add-form .primary{padding:0 12px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><div class="logo" aria-hidden="true">✳</div><div><h1>FokusKecil</h1><p>pelan tapi jalan</p></div></div>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Ganti tema" title="Ganti tema">☾</button>
+    </header>
+    <section class="hero" aria-labelledby="greeting">
+      <div><p class="eyebrow">ruang fokusmu</p><h2 id="greeting">Satu hal kecil dulu.</h2><p class="sub">Tulis yang penting, lalu mulai dari yang paling gampang.</p></div>
+      <div class="count-badge" id="progressBadge" aria-live="polite">0 tugas selesai</div>
+    </section>
+    <div class="grid">
+      <section class="card tasks" aria-labelledby="taskHeading">
+        <div class="section-head"><h3 id="taskHeading">Daftar tugas</h3><div class="filters" role="group" aria-label="Filter tugas">
+          <button class="filter" data-filter="all" aria-pressed="true" type="button">Semua</button><button class="filter" data-filter="open" aria-pressed="false" type="button">Belum</button><button class="filter" data-filter="done" aria-pressed="false" type="button">Selesai</button>
+        </div></div>
+        <form id="taskForm" class="add-form"><label class="hidden" for="taskInput">Tugas baru</label><input id="taskInput" maxlength="100" autocomplete="off" placeholder="Contoh: kerjain 1 soal dulu" required><button class="primary" type="submit">Tambah</button></form>
+        <div id="taskList" class="task-list" aria-live="polite"></div><p id="emptyState" class="empty">Belum ada tugas. Tambah satu yang kecil aja ✨</p>
+      </section>
+      <aside class="side">
+        <section class="card timer" aria-labelledby="timerHeading">
+          <h3 id="timerHeading">Waktu fokus</h3><p>25 menit fokus, istirahat sebentar setelahnya.</p>
+          <div class="clock" id="clock" role="timer" aria-live="off">25:00</div><p class="timer-state" id="timerState">siap kapan aja</p>
+          <div class="timer-actions"><button class="primary" id="startPause" type="button">Mulai fokus</button><button class="ghost" id="resetTimer" type="button">Ulang</button></div>
+          <div class="sessions"><span>Sesi fokus selesai</span><strong id="sessionCount">0</strong></div>
+        </section>
+        <section class="card tools" aria-labelledby="backupHeading"><h3 id="backupHeading">Cadangan data</h3><p>Simpan salinan tugas dan sesi fokusmu, atau pulihkan dari file JSON.</p>
+          <div class="tool-row"><button class="small-btn" id="exportBtn" type="button">Ekspor JSON</button><button class="small-btn" id="importBtn" type="button">Impor JSON</button><input id="importFile" class="hidden" type="file" accept="application/json,.json"></div>
+        </section>
+        <div class="card privacy"><span aria-hidden="true">🔒</span><span><b>Data tetap di perangkat.</b> Tidak ada akun, pelacak, atau server yang menerima daftar tugasmu.</span></div>
+      </aside>
+    </div>
+    <footer>FokusKecil · ringan, privat, bisa dipakai offline</footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+  'use strict';
+  const KEY='fokuskecil.data.v1', THEME_KEY='fokuskecil.theme.v1', FOCUS_SECONDS=25*60;
+  const $=s=>document.querySelector(s);
+  const els={form:$('#taskForm'),input:$('#taskInput'),list:$('#taskList'),empty:$('#emptyState'),badge:$('#progressBadge'),filters:[...document.querySelectorAll('[data-filter]')],clock:$('#clock'),timerState:$('#timerState'),startPause:$('#startPause'),reset:$('#resetTimer'),sessions:$('#sessionCount'),theme:$('#themeToggle'),export:$('#exportBtn'),import:$('#importBtn'),file:$('#importFile'),toast:$('#toast')};
+  const fresh=()=>({version:1,tasks:[],sessions:[],timer:{durationSeconds:FOCUS_SECONDS,remainingSeconds:FOCUS_SECONDS,running:false,endsAt:null}});
+  let state=load(),filter='all',interval=null,toastTimeout=null;
+  function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.version===1&&Array.isArray(x.tasks)&&Array.isArray(x.sessions)&&x.timer)return normalize(x); }catch(e){}return fresh()}
+  function normalize(x){const tasks=x.tasks.filter(t=>t&&typeof t.id==='string'&&typeof t.title==='string').map(t=>({id:t.id,title:t.title.slice(0,100),done:!!t.done,createdAt:Number(t.createdAt)||Date.now()}));const sessions=x.sessions.filter(s=>s&&typeof s.completedAt==='number').map(s=>({completedAt:s.completedAt}));let t=x.timer||{};let remaining=Math.max(0,Math.min(FOCUS_SECONDS,Number(t.remainingSeconds)||FOCUS_SECONDS));const running=!!t.running&&Number.isFinite(Number(t.endsAt));return {version:1,tasks,sessions,timer:{durationSeconds:FOCUS_SECONDS,remainingSeconds:running?Math.max(0,Math.min(FOCUS_SECONDS,Math.ceil((Number(t.endsAt)-Date.now())/1000))):remaining,running,endsAt:running?Number(t.endsAt):null}}}
+  function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+  function id(){return globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`}
+  function showToast(text){els.toast.textContent=text;els.toast.classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>els.toast.classList.remove('show'),2400)}
+  function render(){const visible=state.tasks.filter(t=>filter==='all'||(filter==='open'&&!t.done)||(filter==='done'&&t.done));els.list.replaceChildren();for(const t of visible){const row=document.createElement('div');row.className=`task${t.done?' done':''}`;const check=document.createElement('input');check.type='checkbox';check.checked=t.done;check.setAttribute('aria-label',`${t.done?'Tandai belum selesai':'Tandai selesai'}: ${t.title}`);check.addEventListener('change',()=>{t.done=check.checked;save();render()});const title=document.createElement('span');title.className='task-title';title.textContent=t.title;const del=document.createElement('button');del.className='delete';del.type='button';del.textContent='×';del.setAttribute('aria-label',`Hapus tugas: ${t.title}`);del.addEventListener('click',()=>{state.tasks=state.tasks.filter(a=>a.id!==t.id);save();render();showToast('Tugas dihapus')});row.append(check,title,del);els.list.append(row)}els.empty.classList.toggle('hidden',visible.length>0);const done=state.tasks.filter(t=>t.done).length;els.badge.textContent=`${done} dari ${state.tasks.length} tugas selesai`;els.sessions.textContent=String(state.sessions.length);els.filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));renderTimer()}
+  function addTask(title){const clean=String(title).trim().slice(0,100);if(!clean)return false;state.tasks.unshift({id:id(),title:clean,done:false,createdAt:Date.now()});save();render();return true}
+  function renderTimer(){let remaining=state.timer.remainingSeconds;if(state.timer.running){remaining=Math.max(0,Math.ceil((state.timer.endsAt-Date.now())/1000));if(remaining===0){finishFocus();return}}const mm=String(Math.floor(remaining/60)).padStart(2,'0'),ss=String(remaining%60).padStart(2,'0');els.clock.textContent=`${mm}:${ss}`;els.startPause.textContent=state.timer.running?'Jeda':'Mulai fokus';els.timerState.textContent=state.timer.running?'lagi fokus, semangat!':remaining<FOCUS_SECONDS?'dijeda, lanjut kapan aja':'siap kapan aja'}
+  function startTimer(){if(state.timer.running){state.timer.remainingSeconds=Math.max(0,Math.ceil((state.timer.endsAt-Date.now())/1000));state.timer.running=false;state.timer.endsAt=null}else{if(state.timer.remainingSeconds<=0)state.timer.remainingSeconds=FOCUS_SECONDS;state.timer.running=true;state.timer.endsAt=Date.now()+state.timer.remainingSeconds*1000}save();renderTimer()}
+  function resetTimer(){state.timer={durationSeconds:FOCUS_SECONDS,remainingSeconds:FOCUS_SECONDS,running:false,endsAt:null};save();renderTimer()}
+  function finishFocus(){state.sessions.push({completedAt:Date.now()});state.timer={durationSeconds:FOCUS_SECONDS,remainingSeconds:FOCUS_SECONDS,running:false,endsAt:null};save();render();showToast('Sesi fokus selesai, ambil jeda sebentar 🌿')}
+  function exportData(){return JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)}
+  function importData(data){if(!data||data.version!==1||!Array.isArray(data.tasks)||!Array.isArray(data.sessions))throw new Error('Format cadangan tidak cocok.');if(data.tasks.length>10000||data.sessions.length>10000)throw new Error('Cadangan terlalu besar.');const clean=normalize(data);if(clean.tasks.length!==data.tasks.length)throw new Error('Ada data tugas yang tidak valid.');const ids=new Set();for(const task of clean.tasks){if(!task.title.trim()||ids.has(task.id))throw new Error('Tugas kosong atau ID ganda ditemukan.');ids.add(task.id)}state=clean;save();render();return true}
+  els.form.addEventListener('submit',e=>{e.preventDefault();if(addTask(els.input.value)){els.input.value='';els.input.focus()}else els.input.focus()});
+  els.filters.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;render()}));
+  els.startPause.addEventListener('click',startTimer);els.reset.addEventListener('click',resetTimer);
+  els.theme.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem(THEME_KEY,next);els.theme.textContent=next==='dark'?'☀':'☾';document.querySelector('meta[name="theme-color"]').content=next==='dark'?'#151b17':'#f7f7f2'});
+  els.export.addEventListener('click',()=>{const blob=new Blob([exportData()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`fokuskecil-cadangan-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);showToast('Cadangan berhasil diunduh')});
+  els.import.addEventListener('click',()=>els.file.click());els.file.addEventListener('change',async()=>{const file=els.file.files?.[0];if(!file)return;try{const text=await file.text();const data=JSON.parse(text);if(!confirm('Impor akan mengganti data tugas dan sesi saat ini. Lanjutkan?'))return;importData(data);showToast('Data berhasil dipulihkan')}catch(e){showToast(e.message==='Format cadangan tidak cocok.'||e.message==='Cadangan terlalu besar.'||e.message==='Ada data tugas yang tidak valid.'?e.message:'File JSON tidak bisa dibaca')}finally{els.file.value=''}});
+  const theme=localStorage.getItem(THEME_KEY);if(theme==='dark'){document.documentElement.dataset.theme='dark';els.theme.textContent='☀';document.querySelector('meta[name="theme-color"]').content='#151b17'}else document.documentElement.dataset.theme='light';
+  render();interval=setInterval(renderTimer,1000)
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.timer.running)renderTimer()});
+  window.FokusKecil={exportData,importData,addTask,getState:()=>JSON.parse(JSON.stringify(state)),resetTimer};
+  if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>

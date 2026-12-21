@@ -1,0 +1,12 @@
+{
+  "name": "FokusKecil",
+  "short_name": "FokusKecil",
+  "description": "Daftar tugas dan timer fokus yang privat, ringan, dan bisa dipakai offline.",
+  "lang": "id-ID",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f7f2",
+  "theme_color": "#f7f7f2",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
